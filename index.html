@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Вафля House — место, где можно попробовать счастье на вкус</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Шрифты Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Шрифты грузятся в фоне и не тормозят показ страницы: сначала рендер в запасном шрифте, потом подмена -->
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
     --cream:#F6EEDF;
@@ -137,6 +138,22 @@
   }
   .menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px;}
   @media(max-width:760px){.menu-cols{grid-template-columns:1fr;}}
+  .menu-cat{
+    grid-column:1/-1;display:flex;align-items:baseline;gap:12px;
+    margin:26px 0 2px;
+  }
+  .menu-cat:first-child{margin-top:0;}
+  .menu-cat b{
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:14.5px;
+    letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
+  }
+  .menu-cat b::before{
+    content:"";display:inline-block;width:9px;height:9px;margin-right:9px;
+    background:var(--honey);transform:rotate(45deg);border:1.5px solid var(--ink);
+  }
+  .menu-cat i{font-style:normal;font-size:12.5px;color:var(--ink-soft);white-space:nowrap;}
+  .menu-cat::after{content:"";flex:1;border-bottom:2px solid rgba(217,179,106,.7);transform:translateY(-3px);}
+  .deliv-eda{margin-top:16px;}
   .mi{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(107,84,60,.35);}
   .mi:last-child{border-bottom:none;}
   .mi-name{font-weight:700;font-size:16.5px;}
@@ -310,29 +327,19 @@
   <section id="menu">
     <div class="sec-head">
       <h2>Меню, честно<br>переписанное с доски</h2>
-      <p>Как в зале, только без очереди к бариста. Цены как на месте, если что-то поменялось, бариста на кассе всегда поправит.</p>
+      <p>Как в зале, только без очереди к бариста. Цены — как в кофейне.</p>
     </div>
     <div class="menu-paper">
       <div class="menu-cols">
-        <div>
-          <div class="mi"><span class="mi-name">Сырники<span class="mi-note">со сметаной и вареньем</span></span><span class="mi-dots"></span><span class="mi-price">290 ₽</span></div>
-          <div class="mi"><span class="mi-name">Завтрак мужика<span class="mi-note">сытно, горячо, серьёзно</span></span><span class="mi-dots"></span><span class="mi-price">590 ₽</span></div>
-          <div class="mi"><span class="mi-name">Поке с лососем</span><span class="mi-dots"></span><span class="mi-price">480 ₽</span></div>
-          <div class="mi"><span class="mi-name">Капучино</span><span class="mi-dots"></span><span class="mi-price">300 ₽</span></div>
-        </div>
-        <div>
-          <div class="mi"><span class="mi-name">Латте</span><span class="mi-dots"></span><span class="mi-price">300 ₽</span></div>
-          <div class="mi"><span class="mi-name">Айс-латте</span><span class="mi-dots"></span><span class="mi-price">360 ₽</span></div>
-          <div class="mi"><span class="mi-name">Раф халва</span><span class="mi-dots"></span><span class="mi-price">340 ₽</span></div>
-          <div class="mi"><span class="mi-name">Раф лаванда</span><span class="mi-dots"></span><span class="mi-price">340 ₽</span></div>
-        </div>
+        <div><div class="menu-cat"><b>Завтраки весь день</b></div><div class="mi"><span class="mi-name">Сырники<span class="mi-note">со сметаной и вареньем · ягодный соус или сметана +60</span></span><span class="mi-dots"></span><span class="mi-price">290 ₽</span></div><div class="mi"><span class="mi-name">Английский завтрак<span class="mi-note">яйца, охотничья колбаска, бекон, фасоль, шампиньоны, тост</span></span><span class="mi-dots"></span><span class="mi-price">440 ₽</span></div><div class="mi"><span class="mi-name">Завтрак с ржаной вафлей и лососем<span class="mi-note">творожный сыр, авокадо, яйцо пашот, томаты конфи</span></span><span class="mi-dots"></span><span class="mi-price">520 ₽</span></div><div class="mi"><span class="mi-name">Омлет со шпинатом и креветками<span class="mi-note">с крем-чизом, авокадо и томатами конфи</span></span><span class="mi-dots"></span><span class="mi-price">480 ₽</span></div><div class="mi"><span class="mi-name">Скрэмбл с авокадо и ржаной вафлей<span class="mi-note">с томатами конфи и миксом зелени</span></span><span class="mi-dots"></span><span class="mi-price">380 ₽</span></div><div class="mi"><span class="mi-name">Кокосовые панкейки<span class="mi-note">творожно-кокосовый крем, клубнично-можжевеловый соус</span></span><span class="mi-dots"></span><span class="mi-price">390 ₽</span></div><div class="mi"><span class="mi-name">Американские панкейки<span class="mi-note">с кленовым сиропом и сливочным маслом</span></span><span class="mi-dots"></span><span class="mi-price">360 ₽</span></div><div class="mi"><span class="mi-name">Зелёная греча с яйцом пашот<span class="mi-note">соус песто, огурцы, томаты, пармезан</span></span><span class="mi-dots"></span><span class="mi-price">360 ₽</span></div><div class="mi"><span class="mi-name">Рисовая каша на кокосовом молоке<span class="mi-note">с карамелизированной грушей на выбор</span></span><span class="mi-dots"></span><span class="mi-price">280 ₽</span></div><div class="mi"><span class="mi-name">Овсяная каша<span class="mi-note">на воде или молоке · альтернативное молоко +90</span></span><span class="mi-dots"></span><span class="mi-price">220 ₽</span></div><div class="mi"><span class="mi-name">Яичница или омлет<span class="mi-note">бекон +90 · лосось +220 · сыр +65 · авокадо +120</span></span><span class="mi-dots"></span><span class="mi-price">165 ₽</span></div><div class="menu-cat"><b>Солёные вафли</b></div><div class="mi"><span class="mi-name">Завтрак мужика<span class="mi-note">две бельгийские вафли, колбаски, бекон, глазунья, овощи</span></span><span class="mi-dots"></span><span class="mi-price">590 ₽</span></div><div class="mi"><span class="mi-name">Ржаная вафля с индейкой и авокадо<span class="mi-note">с крем-чизом и томатами конфи</span></span><span class="mi-dots"></span><span class="mi-price">490 ₽</span></div><div class="mi"><span class="mi-name">Ржаная вафля с кремом из авокадо и лососем<span class="mi-note">со свежим огурцом</span></span><span class="mi-dots"></span><span class="mi-price">490 ₽</span></div><div class="mi"><span class="mi-name">Вафля шпинатно-овсяная с креветками<span class="mi-note">с крем-чизом, авокадо и миксом салата</span></span><span class="mi-dots"></span><span class="mi-price">490 ₽</span></div><div class="mi"><span class="mi-name">Гонконгский хот-дог<span class="mi-note">колбаска, томаты конфи, плавленый сыр, лимонный соус</span></span><span class="mi-dots"></span><span class="mi-price">470 ₽</span></div><div class="mi"><span class="mi-name">Гонконгская вафля с курицей и морковкой<span class="mi-note">корейская морковка, плавленый сыр, чесночный соус</span></span><span class="mi-dots"></span><span class="mi-price">490 ₽</span></div><div class="mi"><span class="mi-name">Бельгийская вафля с яйцом и беконом<span class="mi-note">овощи, плавленый сыр, бальзамический соус</span></span><span class="mi-dots"></span><span class="mi-price">440 ₽</span></div><div class="menu-cat"><b>Сэндвичи на гриле</b></div><div class="mi"><span class="mi-name">Сэндвич с куриной грудкой</span><span class="mi-dots"></span><span class="mi-price">360 ₽</span></div><div class="mi"><span class="mi-name">Сэндвич с беконом и ветчиной</span><span class="mi-dots"></span><span class="mi-price">380 ₽</span></div><div class="mi"><span class="mi-name">Сэндвич с ветчиной, грушей и сыром</span><span class="mi-dots"></span><span class="mi-price">360 ₽</span></div><div class="mi"><span class="mi-name">Сэндвич с лососем и творожным сыром</span><span class="mi-dots"></span><span class="mi-price">460 ₽</span></div><div class="mi"><span class="mi-name">Клаб-сэндвич с куриной грудкой<span class="mi-note">на трёх тостах, с корейской морковкой и беконом</span></span><span class="mi-dots"></span><span class="mi-price">460 ₽</span></div><div class="menu-cat"><b>Салаты</b></div><div class="mi"><span class="mi-name">Греческий с каперсами<span class="mi-note">томаты, перцы Рамиро, оливки, гренки, сыр Сиртаки</span></span><span class="mi-dots"></span><span class="mi-price">360 ₽</span></div><div class="mi"><span class="mi-name">Цезарь с курицей<span class="mi-note">айсберг, соус собственного приготовления, пармезан, черри</span></span><span class="mi-dots"></span><span class="mi-price">380 ₽</span></div><div class="menu-cat"><b>Паста и боулы</b></div><div class="mi"><span class="mi-name">Паста карбонара<span class="mi-note">с пармезаном и беконом</span></span><span class="mi-dots"></span><span class="mi-price">420 ₽</span></div><div class="mi"><span class="mi-name">Мак энд чиз<span class="mi-note">сырный соус, бекон, лук криспи</span></span><span class="mi-dots"></span><span class="mi-price">420 ₽</span></div><div class="mi"><span class="mi-name">Паста с соусом песто и курицей<span class="mi-note">с черри и пармезаном</span></span><span class="mi-dots"></span><span class="mi-price">440 ₽</span></div><div class="mi"><span class="mi-name">Киноа-боул с курицей<span class="mi-note">шампиньоны, болгарский перец, соевый соус</span></span><span class="mi-dots"></span><span class="mi-price">420 ₽</span></div><div class="mi"><span class="mi-name">Киноа-боул с овощами</span><span class="mi-dots"></span><span class="mi-price">360 ₽</span></div><div class="mi"><span class="mi-name">Киноа-боул с креветками и авокадо<span class="mi-note">ореховый соус, жареное яйцо, микс салата</span></span><span class="mi-dots"></span><span class="mi-price">420 ₽</span></div><div class="mi"><span class="mi-name">Поке с лососем<span class="mi-note">рис, огурец, кукуруза, эдамаме, водоросли чука</span></span><span class="mi-dots"></span><span class="mi-price">480 ₽</span></div></div>
+        <div><div class="menu-cat"><b>Кофе</b></div><div class="mi"><span class="mi-name">Двойной эспрессо<span class="mi-note">60 мл</span></span><span class="mi-dots"></span><span class="mi-price">190 ₽</span></div><div class="mi"><span class="mi-name">Американо<span class="mi-note">200 мл</span></span><span class="mi-dots"></span><span class="mi-price">200 ₽</span></div><div class="mi"><span class="mi-name">Капучино<span class="mi-note">200 мл</span></span><span class="mi-dots"></span><span class="mi-price">240 ₽</span></div><div class="mi"><span class="mi-name">Крепкий капучино<span class="mi-note">300 мл</span></span><span class="mi-dots"></span><span class="mi-price">320 ₽</span></div><div class="mi"><span class="mi-name">Латте макиато<span class="mi-note">300 мл</span></span><span class="mi-dots"></span><span class="mi-price">280 ₽</span></div><div class="mi"><span class="mi-name">Флэт уайт<span class="mi-note">200 мл</span></span><span class="mi-dots"></span><span class="mi-price">290 ₽</span></div><div class="mi"><span class="mi-name">Гляссе<span class="mi-note">два шарика пломбира и двойная порция эспрессо</span></span><span class="mi-dots"></span><span class="mi-price">340 ₽</span></div><div class="mi"><span class="mi-name">Воронка V60<span class="mi-note">альтернатива, моносорта · 300 мл</span></span><span class="mi-dots"></span><span class="mi-price">280 ₽</span></div><div class="menu-cat"><b>Кофейные напитки</b></div><div class="mi"><span class="mi-name">Раф<span class="mi-note">халва, ваниль, малина, лаванда или орех · 300 мл</span></span><span class="mi-dots"></span><span class="mi-price">340 ₽</span></div><div class="mi"><span class="mi-name">Капучино солёная карамель<span class="mi-note">или цейлонская корица · 300 мл</span></span><span class="mi-dots"></span><span class="mi-price">300 ₽</span></div><div class="mi"><span class="mi-name">Латте малина-розмарин<span class="mi-note">300 мл</span></span><span class="mi-dots"></span><span class="mi-price">320 ₽</span></div><div class="mi"><span class="mi-name">Латте арахисовый<span class="mi-note">на альтернативном молоке +80 · 300 мл</span></span><span class="mi-dots"></span><span class="mi-price">320 ₽</span></div><div class="mi"><span class="mi-name">Латте «взрывная груша»<span class="mi-note">300 мл</span></span><span class="mi-dots"></span><span class="mi-price">360 ₽</span></div><div class="menu-cat"><b>Холодный кофе</b></div><div class="mi"><span class="mi-name">Айс-латте карамель<span class="mi-note">400 мл</span></span><span class="mi-dots"></span><span class="mi-price">340 ₽</span></div><div class="mi"><span class="mi-name">Бамбл-кофе<span class="mi-note">400 мл</span></span><span class="mi-dots"></span><span class="mi-price">420 ₽</span></div><div class="mi"><span class="mi-name">Премиум бамбл-кофе<span class="mi-note">на свежевыжатом апельсиновом фреше · 400 мл</span></span><span class="mi-dots"></span><span class="mi-price">480 ₽</span></div><div class="menu-cat"><b>Смузи, коктейли, лимонады</b></div><div class="mi"><span class="mi-name">Смузи грейпфрут-малина<span class="mi-note">300 мл</span></span><span class="mi-dots"></span><span class="mi-price">440 ₽</span></div><div class="mi"><span class="mi-name">Смузи черника-малина<span class="mi-note">300 мл</span></span><span class="mi-dots"></span><span class="mi-price">440 ₽</span></div><div class="mi"><span class="mi-name">Молочный коктейль<span class="mi-note">300 мл</span></span><span class="mi-dots"></span><span class="mi-price">320 ₽</span></div><div class="mi"><span class="mi-name">Молочный коктейль «Грильяж»<span class="mi-note">400 мл</span></span><span class="mi-dots"></span><span class="mi-price">420 ₽</span></div><div class="mi"><span class="mi-name">Лимонад собственного приготовления<span class="mi-note">тимьян-персик, сакура или мохито · 400 мл</span></span><span class="mi-dots"></span><span class="mi-price">395 ₽</span></div><div class="menu-cat"><b>Чай</b></div><div class="mi"><span class="mi-name">Чай листовой<span class="mi-note">300 мл</span></span><span class="mi-dots"></span><span class="mi-price">260 ₽</span></div><div class="mi"><span class="mi-name">Авторский чай<span class="mi-note">облепиха, груша, малиновый пунш или ромашка с яблоком и клюквой · 450 мл</span></span><span class="mi-dots"></span><span class="mi-price">370 ₽</span></div></div>
       </div>
       <div class="menu-foot">
-        <small>Полное меню завтраков, вафель и сезонных напитков уточняйте в группе ВК или у бариста.</small>
+        <small>Самое свежее и сезонное меню — в нашей группе <a href="https://vk.ru/vaflya_house" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ВКонтакте</a></small>
         <span class="stamp">Вафли пекут на месте</span>
       </div>
     </div>
-  </section>
+    </section>
 
   <!-- ЗАВТРАКИ -->
   <section>
@@ -354,7 +361,7 @@
       <p>Выбирайте ближайшую. В каждой печём одинаково вкусно, разница только в виде из окна.</p>
     </div>
     <div class="points">
-      <a class="point" href="https://yandex.ru/maps/?rtext=~56.991385%2C40.977640" target="_blank" rel="noopener noreferrer" aria-label="Маршрут до точки на Станко, 20">
+      <a class="point" href="https://yandex.ru/maps/?rtext=~56.991385%2C40.977640" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Маршрут до точки на Станко, 20">
         <span class="point-tag">Раньше всех открываемся</span>
         <h4>Станко, 20</h4>
         <p class="point-addr">ул. Станко, 20, Иваново</p>
@@ -363,10 +370,10 @@
         <p class="point-note">Завтрак по пути на работу</p>
         <p class="point-go">Построить маршрут в Яндекс Картах →</p>
       </a>
-      <a class="point" href="https://yandex.ru/maps/?rtext=~57.003887%2C40.981952" target="_blank" rel="noopener noreferrer" aria-label="Маршрут до точки на Набережной, 32">
+      <a class="point" href="https://yandex.ru/maps/?rtext=~57.003887%2C40.981952" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Маршрут до точки на Набережной, 32">
         <span class="point-tag">С видом на реку</span>
         <h4>Набережная, 32</h4>
-        <p class="point-addr">Центральная набережная, 32, Иваново</p>
+        <p class="point-addr">Набережная, 32, Иваново</p>
         <div class="point-time"><span>Ежедневно</span><b>10:00 — 22:00</b></div>
         <p class="point-note">Вечерний кофе после прогулки</p>
         <p class="point-go">Построить маршрут в Яндекс Картах →</p>
@@ -384,11 +391,13 @@
           <a href="tel:+79206797257">8 (920) 679-72-57</a>
           <a href="tel:+79106972065">8 (910) 697-20-65</a>
         </div>
-        <a class="btn btn-outline" style="margin-top:18px;display:inline-block;" href="https://eda.yandex.ru/ivanovo/r/vaflya_house" target="_blank" rel="noopener noreferrer">Заказать в Яндекс Еде →</a>
+        <div class="deliv-eda">
+          <a class="btn btn-ghost" href="https://eda.yandex.ru/ivanovo/r/vaflya_house" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Заказать в Яндекс Еде →</a>
+        </div>
       </div>
       <div class="cert">
         <h3>Подарочный сертификат</h3>
-        <p>Не знаете, что подарить тому, у кого всё есть? Дарите завтраки. Сертификат на любую сумму, действует в обеих точках.</p>
+        <p>Не знаете, что подарить тому, у кого всё есть? Дарите завтраки. Сертификат действует в обеих точках.</p>
         <p class="phrase">Счастье на вкус, но в конверте</p>
       </div>
     </div>
@@ -405,8 +414,8 @@
       </div>
       <div class="foot-col">
         <b>Мы в сети</b><br>
-        <a href="https://vk.ru/vaflya_house" rel="noopener noreferrer" referrerpolicy="no-referrer">ВКонтакте</a><br>
-        <a href="https://eda.yandex.ru/ivanovo/r/vaflya_house" target="_blank" rel="noopener noreferrer">Яндекс Еда — «Вафля House»</a>
+        <a href="https://vk.ru/vaflya_house" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ВКонтакте</a><br>
+        <a href="https://eda.yandex.ru/ivanovo/r/vaflya_house" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Яндекс Еда</a>
       </div>
       <div class="foot-col">
         <b>Связаться</b><br>
@@ -416,7 +425,7 @@
       <div class="foot-col">
         <b>Иваново</b><br>
         ул. Станко, 20<br>
-        Центральная набережная, 32
+        Набережная, 32
       </div>
     </div>
     <div class="foot-sign">
